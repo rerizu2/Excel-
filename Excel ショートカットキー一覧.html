@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excelショートカットキー検索付き一覧</title>
+<style>
+  body {
+    font-family: "Segoe UI", "Yu Gothic", sans-serif;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    margin: 0;
+    padding: 40px 10%;
+    color: #1e293b;
+    line-height: 1.7;
+  }
+  h1 {
+    text-align: center;
+    color: #1e3a8a;
+    font-size: 2.2em;
+    margin-bottom: 30px;
+  }
+  #searchBox {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 40px;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    outline: none;
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+  #searchBox:focus {
+    box-shadow: 0 0 10px #60a5fa;
+    transform: scale(1.02);
+  }
+  section {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    padding: 24px;
+    margin-top: 40px;
+  }
+  h2 {
+    color: #1d4ed8;
+    border-left: 6px solid #60a5fa;
+    padding-left: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+  th {
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+  }
+  tr:hover td {
+    background-color: #f1f5fb;
+    cursor: pointer;
+  }
+  mark {
+    background-color: #fef08a;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .hidden { display: none !important; }
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2563eb;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s, transform 0.3s;
+    transform: translateY(20px);
+    z-index: 999;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #backToTop {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    opacity: 0.8;
+    transition: transform 0.3s, opacity 0.3s;
+    display: none;
+  }
+  #backToTop:hover {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+  <h1>Excelショートカットキー検索付き一覧</h1>
+  <input type="text" id="searchBox" placeholder="ショートカットまたは説明を検索...">
+<section> <h2>基本操作</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>F1</td><td>ヘルプを開く。</td></tr> <tr><td>F2</td><td>セルを編集する。</td></tr> <tr><td>F4</td><td>直前の操作を繰り返す、または絶対参照を切り替える。</td></tr> <tr><td>F5</td><td>ジャンプダイアログを表示する。</td></tr> <tr><td>F7</td><td>スペルチェックを行う。</td></tr> <tr><td>F9</td><td>すべてのブックを再計算する。</td></tr> <tr><td>F11</td><td>グラフを作成する。</td></tr> <tr><td>F12</td><td>[名前を付けて保存]ダイアログを表示する。</td></tr> <tr><td>Alt + Enter</td><td>セル内で改行する。</td></tr> <tr><td>Ctrl + N</td><td>新しいブックを作成する。</td></tr> <tr><td>Ctrl + O</td><td>ブックを開く。</td></tr> <tr><td>Ctrl + S</td><td>保存する。</td></tr> <tr><td>Ctrl + W</td><td>ブックを閉じる。</td></tr> <tr><td>Ctrl + P</td><td>印刷画面を開く。</td></tr> <tr><td>Ctrl + Q</td><td>クイック分析ツールを開く。</td></tr> </table> </section> <!-- ===== 編集関連 ===== --> <section> <h2>編集関連</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>Ctrl + C</td><td>コピーする。</td></tr> <tr><td>Ctrl + X</td><td>切り取る。</td></tr> <tr><td>Ctrl + V</td><td>貼り付ける。</td></tr> <tr><td>Ctrl + Alt + V</td><td>形式を選択して貼り付ける。</td></tr> <tr><td>Ctrl + Z</td><td>操作を元に戻す。</td></tr> <tr><td>Ctrl + Y</td><td>やり直す。</td></tr> <tr><td>Ctrl + D</td><td>上のセルの内容をコピーする。</td></tr> <tr><td>Ctrl + R</td><td>左のセルの内容をコピーする。</td></tr> <tr><td>Ctrl + Shift + "+"（プラス）</td><td>セルを挿入する。</td></tr> <tr><td>Ctrl + "-"（マイナス）</td><td>セルを削除する。</td></tr> <tr><td>Ctrl + ;</td><td>現在の日付を入力する。</td></tr> <tr><td>Ctrl + :</td><td>現在の時刻を入力する。</td></tr> </table> </section> <!-- ===== 選択と移動 ===== --> <section> <h2>選択と移動</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>Ctrl + ↑ / ↓ / ← / →</td><td>データの端まで移動する。</td></tr> <tr><td>Ctrl + Home</td><td>A1セルに移動する。</td></tr> <tr><td>Ctrl + End</td><td>データのある最後のセルに移動する。</td></tr> <tr><td>Shift + 矢印キー</td><td>範囲選択を拡張する。</td></tr> <tr><td>Ctrl + Space</td><td>列全体を選択する。</td></tr> <tr><td>Shift + Space</td><td>行全体を選択する。</td></tr> <tr><td>Ctrl + Shift + Space</td><td>データ範囲全体を選択する。</td></tr> <tr><td>Ctrl + PageUp</td><td>前のシートに移動する。</td></tr> <tr><td>Ctrl + PageDown</td><td>次のシートに移動する。</td></tr> <tr><td>Alt + ↓</td><td>オートフィルターの一覧を開く。</td></tr> </table> </section> <!-- ===== 数式・計算 ===== --> <section> <h2>数式・計算</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>Alt + =</td><td>自動合計を挿入する。</td></tr> <tr><td>Shift + F3</td><td>関数の挿入ダイアログを開く。</td></tr> <tr><td>Ctrl + （バッククォート）</td><td>数式の表示と非表示を切り替える。</td></tr> <tr><td>Ctrl + Shift + Enter</td><td>配列数式を入力する。</td></tr> <tr><td>F9</td><td>数式の一部を評価する。</td></tr> </table> </section> <!-- ===== 書式設定・表示 ===== --> <section> <h2>書式設定・表示</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>Ctrl + 1</td><td>セルの書式設定を開く。</td></tr> <tr><td>Ctrl + 2</td><td>太字を切り替える。</td></tr> <tr><td>Ctrl + 3</td><td>斜体を切り替える。</td></tr> <tr><td>Ctrl + 4</td><td>下線を切り替える。</td></tr> <tr><td>Ctrl + 5</td><td>取り消し線を切り替える。</td></tr> <tr><td>Ctrl + 9</td><td>行を非表示にする。</td></tr> <tr><td>Ctrl + 0</td><td>列を非表示にする。</td></tr> <tr><td>Ctrl + Shift + 9</td><td>非表示の行を再表示する。</td></tr> <tr><td>Ctrl + Shift + 0</td><td>非表示の列を再表示する。</td></tr> <tr><td>Alt + F1</td><td>選択範囲からグラフを作成する。</td></tr> <tr><td>Ctrl + Alt + F5</td><td>ピボットテーブルを更新する。</td></tr> </table> </section> <!-- ===== Altキー順リボンショートカット ===== --> <section> <h2>Altキー順リボンショートカット（データ・ホーム・挿入など）</h2> <table> <tr><th>機能</th><th>キー操作</th><th>説明</th></tr> <tr><td>昇順（A→Z）</td><td>Alt → A → S → A</td><td>小さい値から大きい値、A→Zに並べ替え</td></tr> <tr><td>降順（Z→A）</td><td>Alt → A → S → D</td><td>大きい値から小さい値、Z→Aに並べ替え</td></tr> <tr><td>並べ替えダイアログを開く</td><td>Alt → A → S → S</td><td>複数列ソートなど詳細設定</td></tr> <tr><td>フィルター設定</td><td>Alt → A → T または Alt → A → F</td><td>オートフィルターのON/OFF切替</td></tr> <tr><td>フィルターをクリア</td><td>Alt → A → C</td><td>現在のフィルターを解除</td></tr> <tr><td>重複の削除</td><td>Alt → A → M</td><td>選択範囲内の重複データを削除</td></tr> <tr><td>データの区切り位置</td><td>Alt → A → E</td><td>テキストを列に分割</td></tr> <tr><td>フラッシュフィル</td><td>Alt → A → F → F</td><td>パターンから自動入力を予測</td></tr> <tr><td>太字</td><td>Alt → H → 1</td><td>セルの太字切替</td></tr> <tr><td>塗りつぶし色</td><td>Alt → H → H</td><td>背景色を設定</td></tr> <tr><td>中央揃え</td><td>Alt → H → A → C</td><td>セルの中央揃え</td></tr> <tr><td>桁区切りスタイル</td><td>Alt → H → K</td><td>3桁ごとの区切りを追加</td></tr> <tr><td>オートサム</td><td>Alt → M → U → S</td><td>合計を自動挿入</td></tr> <tr><td>平均</td><td>Alt → M → U → A</td><td>平均を自動挿入</td></tr> <tr><td>ウィンドウ枠の固定</td><td>Alt → W → F → F</td><td>ウィンドウ枠の固定/解除</td></tr> <tr><td>グリッド線表示切替</td><td>Alt → W → V → G</td><td>グリッド線を表示/非表示</td></tr> </table> </section> <section> <h2>Ctrl + A ～ Z 一覧</h2> <table> <tr><th>キー操作</th><th>内容</th></tr> <tr><td>Ctrl + A</td><td>すべて選択する。</td></tr> <tr><td>Ctrl + B</td><td>太字を切り替える。</td></tr> <tr><td>Ctrl + C</td><td>コピーする。</td></tr> <tr><td>Ctrl + D</td><td>上のセルの内容をコピーする。</td></tr> <tr><td>Ctrl + E</td><td>フラッシュフィルを実行する。</td></tr> <tr><td>Ctrl + F</td><td>検索ダイアログを開く。</td></tr> <tr><td>Ctrl + G</td><td>ジャンプ（移動）ダイアログを開く。</td></tr> <tr><td>Ctrl + H</td><td>置換ダイアログを開く。</td></tr> <tr><td>Ctrl + I</td><td>斜体を切り替える。</td></tr> <tr><td>Ctrl + J</td><td>セル内改行（Alt+Enterと同様）。</td></tr> <tr><td>Ctrl + K</td><td>ハイパーリンクを挿入する。</td></tr> <tr><td>Ctrl + L</td><td>テーブルを作成する。</td></tr> <tr><td>Ctrl + M</td><td>インデントを追加する。</td></tr> <tr><td>Ctrl + N</td><td>新しいブックを作成する。</td></tr> <tr><td>Ctrl + O</td><td>ブックを開く。</td></tr> <tr><td>Ctrl + P</td><td>印刷画面を開く。</td></tr> <tr><td>Ctrl + Q</td><td>クイック分析ツールを開く。</td></tr> <tr><td>Ctrl + R</td><td>左のセルの内容をコピーする。</td></tr> <tr><td>Ctrl + S</td><td>保存する。</td></tr> <tr><td>Ctrl + T</td><td>テーブルを作成する（Ctrl + Lと同じ）。</td></tr> <tr><td>Ctrl + U</td><td>下線を切り替える。</td></tr> <tr><td>Ctrl + V</td><td>貼り付ける。</td></tr> <tr><td>Ctrl + W</td><td>ブックを閉じる。</td></tr> <tr><td>Ctrl + X</td><td>切り取る。</td></tr> <tr><td>Ctrl + Y</td><td>やり直す。</td></tr> <tr><td>Ctrl + Z</td><td>操作を元に戻す。</td></tr> </table> </section>
+  <div id="toast">コピーしました！</div>
+  <button id="backToTop" title="ページ上部へ戻る">↑</button>
+
+  <script>
+    const toast = document.getElementById("toast");
+
+    // ✅ クリックでコピー
+    document.addEventListener("click", e => {
+      if (e.target.tagName === "TD") {
+        const text = e.target.innerText.trim();
+        if (text) {
+          navigator.clipboard.writeText(text);
+          e.target.style.backgroundColor = "#dbeafe";
+          setTimeout(() => e.target.style.backgroundColor = "", 400);
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 1500);
+        }
+      }
+    });
+
+    const searchBox = document.getElementById("searchBox");
+    const sections = document.querySelectorAll("section");
+
+    // ✅ 検索処理
+    searchBox.addEventListener("input", () => {
+      const keyword = searchBox.value.trim().toLowerCase();
+      const allRows = [];
+
+      // すべての行を走査してデータ化
+      sections.forEach(section => {
+        const sectionName = section.querySelector("h2")?.textContent || "";
+        const rows = section.querySelectorAll("table tr");
+        rows.forEach(row => {
+          if (row.querySelector("th")) return;
+          const tds = [...row.querySelectorAll("td")].map(td => td.textContent.trim());
+          if (tds.length > 0) {
+            allRows.push({ section: sectionName, key: tds[0], desc: tds[1] || tds[2] || "" });
+          }
+        });
+      });
+
+      // 🔹 検索なし → 全表示
+      if (keyword === "") {
+        document.getElementById("searchResults")?.remove();
+        sections.forEach(s => s.classList.remove("hidden"));
+        return;
+      }
+
+      // 🔹 検索一致行を抽出
+      const matched = allRows.filter(r =>
+        r.key.toLowerCase().includes(keyword) ||
+        r.desc.toLowerCase().includes(keyword) ||
+        r.section.toLowerCase().includes(keyword)
+      );
+
+      // 🔹 同じキーをまとめる
+      const grouped = {};
+      matched.forEach(r => {
+        if (!grouped[r.key]) grouped[r.key] = { desc: new Set(), sections: new Set() };
+        grouped[r.key].desc.add(r.desc);
+        grouped[r.key].sections.add(r.section);
+      });
+
+      // 🔹 結果HTML生成
+      let html = `
+        <section id="searchResults">
+          <h2>検索結果 (${Object.keys(grouped).length}件)</h2>
+          <table>
+            <tr><th>キー操作</th><th>内容</th><th>所属</th></tr>
+      `;
+      for (const [key, info] of Object.entries(grouped)) {
+        const hKey = key.replace(new RegExp(keyword, "gi"), m => `<mark>${m}</mark>`);
+        const hDesc = [...info.desc].join(" / ").replace(new RegExp(keyword, "gi"), m => `<mark>${m}</mark>`);
+        const hSection = [...info.sections].join("、").replace(new RegExp(keyword, "gi"), m => `<mark>${m}</mark>`);
+        html += `<tr><td>${hKey}</td><td>${hDesc}</td><td>${hSection}</td></tr>`;
+      }
+      html += "</table></section>";
+
+      // 🔹 元セクションを隠して結果だけ表示
+      sections.forEach(sec => sec.classList.add("hidden"));
+      document.getElementById("searchResults")?.remove();
+      document.body.insertAdjacentHTML("beforeend", html);
+    });
+
+    // ✅ セクション開閉
+    document.addEventListener("click", e => {
+      if (e.target.tagName === "H2") {
+        const table = e.target.nextElementSibling;
+        if (table) table.classList.toggle("hidden");
+      }
+    });
+
+    // ✅ トップへ戻る
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTop.style.display = window.scrollY > 400 ? "block" : "none";
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
